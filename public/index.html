@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gemini Chatbot</title>
+  <!-- Tailwind CSS -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+    }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Typography plugin for Tailwind (optional but good for markdown) -->
+  <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-slate-900 flex flex-col font-sans text-slate-800 dark:text-slate-100 transition-colors duration-300">
+  
+  <!-- Sidebar Overlay -->
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-20 hidden opacity-0 transition-opacity duration-300"></div>
+
+  <!-- Sidebar -->
+  <div id="sidebar" class="fixed inset-y-0 left-0 w-72 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 transform -translate-x-full transition-transform duration-300 z-30 flex flex-col">
+    <div class="p-4 border-b border-slate-200 dark:border-slate-700 flex justify-between items-center">
+      <h2 class="font-semibold text-slate-800 dark:text-slate-200">History</h2>
+      <button id="close-sidebar" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 md:hidden">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <div class="p-4">
+      <button id="new-chat-btn" class="w-full flex items-center gap-2 px-4 py-3 bg-teal-600 hover:bg-teal-700 text-white rounded-xl transition-colors shadow-sm">
+        <i data-lucide="plus" class="w-4 h-4"></i> New Chat
+      </button>
+    </div>
+    <div id="history-list" class="flex-1 overflow-y-auto p-4 space-y-2">
+      <!-- History items will be injected here -->
+    </div>
+  </div>
+  
+  <!-- Header -->
+  <header class="bg-white dark:bg-slate-800 border-b border-slate-200 dark:border-slate-700 px-6 py-4 shadow-sm z-10 sticky top-0 flex items-center justify-between transition-colors duration-300">
+    <div class="flex items-center gap-4">
+      <button id="sidebar-toggle" class="p-2 -ml-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+      <div class="w-12 h-12 rounded-full bg-teal-100 flex items-center justify-center text-teal-600 shadow-inner">
+        <i data-lucide="coffee" class="w-6 h-6"></i>
+      </div>
+      <div>
+        <h1 class="text-xl font-semibold text-slate-800 dark:text-slate-100 flex items-center gap-2">
+          Artisan Mentor <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+        </h1>
+        <p class="text-sm text-slate-500 font-medium">Laravel • Filament • MySQL Expert</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button id="theme-toggle" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 transition-colors" title="Toggle Theme">
+        <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+        <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+      </button>
+      <div class="hidden sm:flex items-center gap-2 text-xs text-teal-700 bg-teal-50 dark:bg-teal-900/30 dark:text-teal-400 px-3 py-1.5 rounded-full border border-teal-100 dark:border-teal-800">
+        <div class="w-2 h-2 rounded-full bg-teal-500 animate-pulse"></div>
+        Ready to help
+      </div>
+    </div>
+  </header>
+
+  <!-- Chat Area -->
+  <main id="chat-box" class="flex-1 overflow-y-auto p-4 sm:p-6 lg:p-8 space-y-6 max-w-4xl mx-auto w-full">
+    <!-- Messages will be injected here -->
+  </main>
+
+  <!-- Input Area -->
+  <div class="bg-white dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 p-4 sm:p-6 sticky bottom-0 transition-colors duration-300">
+    <form id="chat-form" class="max-w-4xl mx-auto relative flex items-end gap-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-2xl p-2 focus-within:border-teal-500 focus-within:ring-1 focus-within:ring-teal-500 transition-all shadow-sm">
+      <textarea id="user-input" placeholder="Describe your Laravel, Filament, or MySQL issue..." class="w-full max-h-48 min-h-[52px] bg-transparent border-none focus:ring-0 resize-none px-4 py-3 text-slate-700 dark:text-slate-200 placeholder-slate-400 outline-none" rows="1"></textarea>
+      <button type="submit" id="send-btn" class="p-3 rounded-xl flex-shrink-0 transition-colors bg-slate-200 text-slate-400 cursor-not-allowed" disabled>
+        <i data-lucide="send" class="w-5 h-5"></i>
+      </button>
+    </form>
+    <div class="max-w-4xl mx-auto mt-3 text-center text-xs text-slate-400 dark:text-slate-500">
+      The mentor might take a moment to formulate detailed, helpful answers.
+    </div>
+  </div>
+
+  <!-- Library untuk Markdown, Sanitasi, dan Highlight Code -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.0.6/dist/purify.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
